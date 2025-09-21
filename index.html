@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Florcita para vos</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      background: radial-gradient(circle at bottom, #ffd6f5, #fff9b0);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% {opacity: 0.2; transform: scale(0.5);}
+      50% {opacity: 1; transform: scale(1);}
+      100% {opacity: 0.2; transform: scale(0.5);}
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 1;
+      width: 100%;
+      padding-top: 30px;
+    }
+
+    h1 {
+      color: #7b1fa2;
+      font-size: 2.4em;
+      text-shadow: 2px 2px 15px rgba(0,0,0,0.3);
+      margin: 0 0 20px;
+      animation: fadeIn 2s ease forwards;
+      text-align: center;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .message {
+      background: rgba(255,255,255,0.95);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+      max-width: 500px;
+      margin-bottom: 30px;
+      line-height: 1.6em;
+      font-size: 1.1em;
+      font-family: 'Georgia', serif;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 1s ease;
+    }
+
+    .message.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .flower {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 0 auto 40px;
+      animation: floatFlower 3s ease-in-out infinite alternate;
+      cursor: pointer;
+    }
+
+    @keyframes floatFlower {
+      0% {transform: translateY(0);}
+      100% {transform: translateY(-15px);}
+    }
+
+    .center {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      background: radial-gradient(circle at center, #fff176 0%, #fdd835 80%);
+      border-radius: 50%;
+      top: 85px;
+      left: 75px;
+      z-index: 10;
+      box-shadow: 0 0 35px rgba(255,241,118,0.7), 0 0 50px rgba(255,193,7,0.5);
+      animation: pulseGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% {transform: scale(1); box-shadow: 0 0 25px rgba(255,241,118,0.7);}
+      50% {transform: scale(1.1); box-shadow: 0 0 50px rgba(255,241,118,1);}
+      100% {transform: scale(1); box-shadow: 0 0 25px rgba(255,241,118,0.7);}
+    }
+
+    .petal {
+      position: absolute;
+      width: 65px;
+      height: 110px;
+      left: 85px;
+      top: 30px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 3px 3px 18px rgba(0,0,0,0.15);
+      transform-origin: bottom center;
+      transition: transform 0.5s ease, background 0.5s ease;
+    }
+
+    .petal.animate {
+      animation: sway 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes sway {
+      0% {transform: rotate(var(--angle)) translateY(-45px);}
+      50% {transform: rotate(calc(var(--angle) + 8deg)) translateY(-48px);}
+      100% {transform: rotate(var(--angle)) translateY(-45px);}
+    }
+
+    .leaf {
+      position: absolute;
+      width: 40px;
+      height: 80px;
+      background: linear-gradient(135deg, #9b59b6 0%, #f1c40f 80%);
+      border-radius: 50%;
+      top: 150px;
+      left: 20px;
+      transform: rotate(-20deg);
+      opacity: 0.6;
+      animation: leafSway 4s ease-in-out infinite alternate;
+    }
+
+    .leaf.right {
+      left: 180px;
+      transform: rotate(20deg);
+      animation: leafSwayRight 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes leafSway {
+      0% {transform: rotate(-20deg);}
+      50% {transform: rotate(-25deg);}
+      100% {transform: rotate(-20deg);}
+    }
+
+    @keyframes leafSwayRight {
+      0% {transform: rotate(20deg);}
+      50% {transform: rotate(25deg);}
+      100% {transform: rotate(20deg);}
+    }
+
+    button {
+      background: #7b1fa2;
+      color: white;
+      border: none;
+      padding: 16px 35px;
+      border-radius: 35px;
+      cursor: pointer;
+      font-size: 18px;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+      background: #4a148c;
+      transform: translateY(-3px) scale(1.07);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+
+  <div class="container">
+
+    <div class="message" id="message">
+      <p>amor mio,</p>
+      <p>Espero que te guste esta flor tanto como me gusto hacer la web a mi y nada eso mi amor mio, te re amo gorda</p>
+      <p>Me encanta hacerte regalos virtuales y disfruto demasiado hacerte estas cosas tan hermosas mi vida hermosa</p>
+      <p>Te amo una banda mi amorcito asi que nada espero que te guste mi intento de tulipan DWJAKDSJ, te amo gorda (lo intente)</p>
+      <p>att: tomi :3</p>
+      <p>❤️</p>
+    </div>
+
+    <div class="flower" id="flower">
+      <div class="center"></div>
+      <div class="leaf"></div>
+      <div class="leaf right"></div>
+    </div>
+
+    <button id="btn">Haz clic aqui</button>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const flower = document.getElementById('flower');
+      const btn = document.getElementById('btn');
+      const message = document.getElementById('message');
+      const starsContainer = document.getElementById('stars');
+
+      const petalColors = ['#9b59b6','#f1c40f'];
+      const petalCount = 12;
+
+      for (let i = 0; i < petalCount; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal animate';
+        const color = petalColors[i % petalColors.length];
+        petal.style.background = `linear-gradient(135deg, ${color} 0%, ${color}cc 80%)`;
+        const angle = i * (360 / petalCount);
+        petal.style.setProperty('--angle', angle + 'deg');
+        petal.style.transform = `rotate(${angle}deg) translateY(-45px)`;
+        flower.appendChild(petal);
+      }
+
+      flower.addEventListener('mouseover', function() {
+        const petals = document.querySelectorAll('.petal');
+        petals.forEach((petal, index) => {
+          setTimeout(() => {
+            petal.style.transform = `rotate(${petal.style.getPropertyValue('--angle')}) translateY(-45px) scale(1.1)`;
+            petal.style.filter = 'brightness(1.2)';
+          }, index * 50);
+        });
+      });
+
+      flower.addEventListener('mouseout', function() {
+        const petals = document.querySelectorAll('.petal');
+        petals.forEach((petal, index) => {
+          setTimeout(() => {
+            petal.style.transform = `rotate(${petal.style.getPropertyValue('--angle')}) translateY(-45px)`;
+            petal.style.filter = 'brightness(1)';
+          }, index * 50);
+        });
+      });
+
+      btn.addEventListener('click', function() {
+        message.classList.add('show');
+        btn.textContent = '¡Te amo tres millones!';
+
+        const petals = document.querySelectorAll('.petal');
+        petals.forEach((petal, index) => {
+          setTimeout(() => {
+            const angle = Math.random() * 20 - 10;
+            const yMove = Math.random() * 15 - 10;
+            const color = petalColors[Math.floor(Math.random() * 2)];
+            petal.style.transform = `rotate(${angle}deg) translateY(${yMove - 45}px)`;
+            petal.style.background = `linear-gradient(135deg, ${color} 0%, ${color}cc 80%)`;
+          }, index * 100);
+        });
+
+        setTimeout(() => {
+          petals.forEach((petal, index) => {
+            setTimeout(() => {
+              const originalAngle = index * (360 / petalCount);
+              petal.style.transform = `rotate(${originalAngle}deg) translateY(-45px)`;
+              const color = petalColors[index % petalColors.length];
+              petal.style.background = `linear-gradient(135deg, ${color} 0%, ${color}cc 80%)`;
+            }, index * 50);
+          });
+        }, 2000);
+      });
+
+      for (let i = 0; i < 100; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.width = star.style.height = (Math.random() * 2 + 1) + 'px';
+        star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        starsContainer.appendChild(star);
+      }
+    });
+  </script>
+
+</body>
+</html>
